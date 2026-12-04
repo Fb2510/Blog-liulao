@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="network-portal">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>软路由千兆网口只显示 100M？先查网线和端口 · 六佬上网指南</title>
+<meta name="description" content="软路由千兆网口只显示 100M 怎么办？先确认两端端口规格，用已验证的短网线直连，再做端口对照并检查自动协商。看懂 100Mbps 与 100MB/s 的区别，逐步缩小故障范围。">
+<meta name="keywords" content="软路由网口100M,千兆网口只有百兆,网线排查,自动协商,网口连接速度">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://liulao.blog/posts/daily-2026-12-04-router-gigabit-link-100mbps/">
+<meta property="og:title" content="软路由千兆网口只显示 100M？先查网线和端口">
+<meta property="og:description" content="软路由千兆网口只显示 100M 怎么办？先确认两端端口规格，用已验证的短网线直连，再做端口对照并检查自动协商。看懂 100Mbps 与 100MB/s 的区别，逐步缩小故障范围。">
+<meta property="og:url" content="https://liulao.blog/posts/daily-2026-12-04-router-gigabit-link-100mbps/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="六佬上网指南">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://liulao.blog/assets/media/bc4c662b-d3ff-4c10-affb-6bd60a9a2da3.png"><meta property="og:image:alt" content="六佬上网指南">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="软路由千兆网口只显示 100M？先查网线和端口">
+<meta name="twitter:description" content="软路由千兆网口只显示 100M 怎么办？先确认两端端口规格，用已验证的短网线直连，再做端口对照并检查自动协商。看懂 100Mbps 与 100MB/s 的区别，逐步缩小故障范围。">
+<meta name="twitter:image" content="https://liulao.blog/assets/media/bc4c662b-d3ff-4c10-affb-6bd60a9a2da3.png">
+<meta name="author" content="六佬"><meta property="article:published_time" content="2026-12-04T09:01:44&#43;08:00"><meta property="article:modified_time" content="2026-12-04T09:01:48&#43;08:00">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://liulao.blog/posts/daily-2026-12-04-router-gigabit-link-100mbps/#article","@type":"BlogPosting","author":{"@type":"Person","name":"六佬"},"dateModified":"2026-12-04T09:01:48+08:00","datePublished":"2026-12-04T09:01:44+08:00","description":"软路由千兆网口只显示 100M 怎么办？先确认两端端口规格，用已验证的短网线直连，再做端口对照并检查自动协商。看懂 100Mbps 与 100MB/s 的区别，逐步缩小故障范围。","headline":"软路由千兆网口只显示 100M？先查网线和端口","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://liulao.blog/posts/daily-2026-12-04-router-gigabit-link-100mbps/","@type":"WebPage"},"url":"https://liulao.blog/posts/daily-2026-12-04-router-gigabit-link-100mbps/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://liulao.blog/","name":"六佬上网指南","position":1},{"@type":"ListItem","item":"https://liulao.blog/posts/daily-2026-12-04-router-gigabit-link-100mbps/","name":"软路由千兆网口只显示 100M？先查网线和端口","position":2}]}]}</script>
+
+<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
+<link rel="stylesheet" href="https://liulao.blog/assets/theme/style.css">
+<link rel="stylesheet" href="https://liulao.blog/assets/theme/advertisements.css">
+<link rel="stylesheet" href="https://liulao.blog/assets/theme/search.css"><script defer src="https://liulao.blog/assets/theme/search.js"></script>
+<link rel="stylesheet" href="https://liulao.blog/assets/theme/network-portal-1.0.2.css">
+<link rel="stylesheet" href="https://liulao.blog/assets/theme/viewer.css">
+<link rel="stylesheet" href="https://liulao.blog/assets/theme/reader.css">
+<link rel="icon" href="https://liulao.blog/assets/media/bc4c662b-d3ff-4c10-affb-6bd60a9a2da3.png">
+<link rel="stylesheet" href="https://liulao.blog/assets/theme/artalk.css"><script defer src="https://liulao.blog/assets/theme/artalk.js"></script>
+<script defer src="https://liulao.blog/assets/theme/theme.js"></script>
+<script defer src="https://liulao.blog/assets/theme/reader.js"></script>
+<script defer src="https://liulao.blog/assets/theme/viewer.js"></script>
+<script defer src="https://liulao.blog/assets/theme/image-viewer.js"></script>
+
+<script defer src="https://liulao.blog/assets/theme/interactions.js"></script>
+
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5NFX4LKW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="msvalidate.01" content="3D562902FFD6655EA5B649095B7D8365" />
+
+<script defer src="https://liulao.blog/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-CP3ZGGL7ZQ" data-site-hosts="liulao.blog,www.liulao.blog"></script></head>
+
+<body class="reader-page portal-page article-page">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="https://liulao.blog/"><img src="https://liulao.blog/assets/media/bc4c662b-d3ff-4c10-affb-6bd60a9a2da3.png" alt="" width="38" height="38"><span>六佬上网指南</span></a>
+<nav id="site-navigation" aria-label="站点导航"><a href="https://liulao.blog/">首页</a></nav>
+<a class="search-toggle" href="https://liulao.blog/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
+<button id="theme-mode" class="theme-toggle theme-cycle" type="button" aria-label="明暗模式：跟随系统，点击切换为明亮" title="跟随系统 · 点击切换为明亮">
+<svg class="theme-icon-system" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+<svg class="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.5 8.5 0 1 0 20.2 15.5Z"/></svg>
+<svg class="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<span id="theme-mode-status" class="visually-hidden" role="status" aria-live="polite"></span>
+<button id="menu-toggle" class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="打开菜单" title="打开菜单">
+<svg class="menu-icon-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+<svg class="menu-icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+</button>
+</div>
+</header>
+
+<div class="page-viewport article-viewport"><div class="page-scroll article-scroll">
+<main id="main" tabindex="-1" class="shell portal-shell article-shell" data-has-toc="true">
+
+<nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://liulao.blog/">六佬上网指南</a></li><li><span aria-current="page">软路由千兆网口只显示 100M？先查网线和端口</span></li></ol></nav>
+
+
+<article data-pagefind-body>
+<header class="article-header">
+<div class="eyebrow" data-pagefind-ignore>知识与指南</div>
+<h1 data-pagefind-meta="title">软路由千兆网口只显示 100M？先查网线和端口</h1>
+<div class="metadata" data-pagefind-ignore><span>六佬</span><time datetime="2026-12-04T09:01:44&#43;08:00">2026-12-04</time><span><span id="page-views">—</span> 次阅读</span></div>
+<div class="chips" data-pagefind-ignore><a href="https://liulao.blog/categories/soft-router-troubleshooting/">软路由排障</a></div>
+</header>
+<div class="prose"><p>软路由的千兆网口只显示 100M，先检查连接这两个网口的线和设备。**当实体网口的“连接速度”明确显示 100Mbps 时，说明这段连接目前按百兆工作。**即使软路由配置很高，经过这段连接的数据也会受到限制。</p>
+<p>六佬建议先做三件事：</p>
+<ul>
+<li>确认看到的是网口连接速度，而不是下载软件里的数字。</li>
+<li>找一根已经验证能跑千兆的短网线，做一次对照。</li>
+<li>每次只换一根线或一个端口，记下变化，再决定下一步。</li>
+</ul>
+<p>本文适用于实体网口显示 100Mbps 的情况。如果只是网上测速不到预期，而网口已经显示 1000Mbps，需要检查的方向就不完全相同。</p>
+<h2 id="-100mbps--100mbs">先认清 100Mbps 和 100MB/s</h2>
+<p>网口状态里的 100Mbps，常被简称为“100M”或“百兆”；1000Mbps 则是“千兆”。这里说的是相邻两个设备之间这一段有线连接的速率，并不是整个互联网的下载速度。</p>
+<p>下载软件显示的 100MB/s 是另一回事，它换算后是 800Mbps。可以先看本站的<a href="https://liulao.blog/posts/daily-2026-11-11-mbps-vs-mbytes-download/">Mbps 和 MB/s 怎么换算</a>，不要因为单位看错就更换设备。</p>
+<p>如果软路由后台提供网口状态，记下显示 100Mbps 的具体端口，以及它另一头连着什么。不同固件的页面名称不同，重点是找到实际插网线的那个口，别拿“实时流量”当成“连接速度”。</p>
+<h2 id="heading">第一步：两端连接的网口都支持千兆吗？</h2>
+<p>沿着网线看另一头：它连的是光猫、交换机、电脑，还是带网口的转接器？分别查这两个具体端口的规格。</p>
+<ul>
+<li>标注 10/100Mbps，表示这个口最高支持百兆。</li>
+<li>标注 10/100/1000Mbps，才包含千兆能力。</li>
+<li>设备宣传的 Wi-Fi 速率，不能用来判断有线端口是不是千兆。</li>
+</ul>
+<p>软路由一端支持千兆，另一端却只有百兆，连接显示 100Mbps 就不奇怪。TP-Link 的说明也区分了端口能力、连接速率和实际网速。<a href="https://www.tp-link.com/us/support/faq/2435/">端口与网速常见问题</a></p>
+<p>例如，软路由连到旧交换机的百兆口，先确认这个限制，再考虑调整接法。不要看到整台设备写着“高速”，就认定每个接口的规格都相同。</p>
+<h2 id="heading-1">第二步：用已验证的短网线，直接连接比较</h2>
+<p>选一个方便短暂停网的时间，先拍下原接线位置，然后按顺序检查：</p>
+<ol>
+<li>把这根网线两端重新插牢，查看连接速度有没有改变。</li>
+<li>保持两端设备和端口不变，换一根已经在别处验证能连接到 1000Mbps 的短网线。</li>
+<li>原线路经过墙上网口、延长接头时，条件允许的话，用这根短线直接连接两端设备，暂时绕过这些环节。</li>
+<li>等连接重新建立后，再看网口状态。先比较连接速度，不急着打开多个测速网站。</li>
+</ol>
+<p>合格的超五类线（Cat5e）即可用于千兆连接，六类线（Cat6）也可以。线身上的类别标记说明设计规格，却不能证明眼前这根线和接头完好；排查时，“在别处验证能连千兆”比只看包装更有用。<a href="https://www.tp-link.com/us/blog/2942/what-is-ethernet-and-how-does-it-work-/">TP-Link 对网线类别与连接速率的说明</a></p>
+<p>如果短线直连恢复千兆，只能先判断被绕过的线路、接头等环节值得重点检查，还不能直接认定是墙内哪一根线损坏。把原来的环节逐一接回去，观察从哪一步开始降到百兆。</p>
+<h2 id="heading-2">第三步：保留测试网线，再换一个端口</h2>
+<p>换线后仍是百兆，可以继续做端口对照。优先在对端交换机上，换一个规格、用途和配置都相同的千兆端口，再看结果。</p>
+<p>不要随意把软路由的 WAN 和 LAN 对调。WAN 通常负责连接上游网络，LAN 通常连接家里的设备；换错角色可能导致无法上网，让排查多出一个新问题。不清楚端口用途时，先核对设备说明。</p>
+<p>可以用下面的表记录自己的测试。表里的判断是排查方向，不是故障鉴定结果。</p>
+<table>
+<thead>
+<tr>
+<th>对照后看到的情况</th>
+<th>下一步重点检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同样两个端口，换短线后恢复千兆</td>
+<td>原网线、接头和墙上网口</td>
+</tr>
+<tr>
+<td>同一根测试线，换对端端口后恢复千兆</td>
+<td>原端口规格、速率设置或接触情况</td>
+</tr>
+<tr>
+<td>换线、换对端设备后，软路由同一网口仍只有百兆</td>
+<td>该网口设置、驱动支持或硬件状态</td>
+</tr>
+</tbody>
+</table>
+<p>Intel 的百兆连接排查说明也使用换线、直连和更换连接组合的方法来缩小范围；其中的 Windows 菜单步骤只适用于对应电脑，不要照搬进软路由后台。<a href="https://www.intel.com/content/www/us/en/support/articles/000058908/ethernet-products/intel-killer-ethernet-products.html">Intel 排查说明</a></p>
+<h2 id="heading-3">第四步：检查有没有被手动锁成百兆</h2>
+<p>如果设备提供网口速率设置，查看两端有没有被手动固定为 100Mbps。修改前记下原值，并按对应设备的说明操作。</p>
+<p>“自动协商”可以理解为两个网口先商量用什么速率连接。对普通家用千兆铜缆连接，通常先保留自动协商；不能指望把一端强行选成 1000Mbps，就修好接触不良的网线。具体支持哪些选项，以网卡或设备说明为准。</p>
+<p>完成上述对照仍有问题，再整理软路由型号、系统版本、网卡型号和测试记录，查厂商或固件项目的已知问题。先有明确线索，再决定是否更新驱动或固件。</p>
+<h2 id="heading-4">常见问题</h2>
+<h3 id="heading-5">网线以前能跑千兆，现在还能上网，就一定没坏吗？</h3>
+<p>不能这么判断。还能连接，只说明它当前还能传数据，不代表仍满足千兆连接的条件。用同一组端口换线比较，比凭外观看起来完好更容易缩小范围。</p>
+<h3 id="-100mbps">测速接近 100Mbps，就一定是网线问题吗？</h3>
+<p>不一定。先看相关网口是否真的显示 100Mbps；宽带套餐、其他设备和测速服务器等也会影响结果。单凭一次测速，不能确定是哪根线或哪个设备的问题。</p>
+<h3 id="-1000mbps">恢复到 1000Mbps，实际下载就一定跑满吗？</h3>
+<p>不能保证。这只说明这一段连接已经按千兆工作。接下来再看其他连接段、宽带条件、软路由处理能力和下载来源，按同一设备、同一测速入口做比较。</p>
+</div>
+<div class="article-likes" data-pagefind-ignore>
+<button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+<span id="page-like-label">点赞</span><span id="page-like-count">—</span>
+</button><p id="page-like-message" role="status"></p>
+</div>
+
+<nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://liulao.blog/posts/flybit-trial-monthly-or-data-pack/">← 上一篇</a><a href="https://liulao.blog/posts/daily-2026-12-03-windows-public-private-network/">下一篇 →</a></nav>
+<section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
+</article>
+<div class="article-rail">
+<aside class="toc"><div>本篇目录</div><nav aria-label="文章目录"><a class="level-2" href="#-100mbps--100mbs">先认清 100Mbps 和 100MB/s</a><a class="level-2" href="#heading">第一步：两端连接的网口都支持千兆吗？</a><a class="level-2" href="#heading-1">第二步：用已验证的短网线，直接连接比较</a><a class="level-2" href="#heading-2">第三步：保留测试网线，再换一个端口</a><a class="level-2" href="#heading-3">第四步：检查有没有被手动锁成百兆</a><a class="level-2" href="#heading-4">常见问题</a><a class="level-3" href="#heading-5">网线以前能跑千兆，现在还能上网，就一定没坏吗？</a><a class="level-3" href="#-100mbps">测速接近 100Mbps，就一定是网线问题吗？</a><a class="level-3" href="#-1000mbps">恢复到 1000Mbps，实际下载就一定跑满吗？</a></nav></aside>
+</div>
+
+</main>
+</div>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M12 20V8m-5 5 5-5 5 5"/></svg>
+</button>
+</div>
+
+<footer class="site-footer portal-footer">
+
+<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://t.me/oldsix985" target="_blank" rel="noopener noreferrer">Telegram联系我 <span aria-hidden="true">↗</span></a></nav>
+<div class="portal-footer-bottom"><span>© 2026@六佬</span><span>资源与教程 · 持续更新</span></div>
+</footer>
+
+
+<dialog id="search-dialog" class="reader-dialog site-search" aria-labelledby="search-title" data-reader-dialog data-pagefind-ignore>
+<header class="reader-dialog-header"><h2 id="search-title">搜索文章</h2><button class="dialog-close" type="button" data-close-dialog aria-label="关闭搜索" title="关闭搜索">×</button></header>
+<div class="reader-dialog-body">
+
+<div id="site-search-ui" data-module="https://liulao.blog/pagefind/pagefind-component-ui.js" data-stylesheet="https://liulao.blog/pagefind/pagefind-component-ui.css" hidden>
+
+<pagefind-config bundle-path="https://liulao.blog/pagefind/" base-url="https://liulao.blog/" lang="zh-cn" no-worker></pagefind-config>
+<pagefind-input placeholder="搜索文章标题或正文"></pagefind-input>
+<pagefind-summary></pagefind-summary>
+<pagefind-results></pagefind-results>
+</div>
+<p id="search-status" class="search-status" role="status">正在加载搜索…</p>
+<button id="search-retry" class="button" type="button" hidden>重新加载</button>
+
+</div>
+</dialog>
+
+<script id="blog-comments-config" type="application/json">{"comments":true,"likes":true,"locale":"zh-CN","pageKey":"/p/7a4e624e-1966-4912-816c-7f20981c9b38/","pageTitle":"软路由千兆网口只显示 100M？先查网线和端口","server":"https://upfqpobmiewm.sealosgzg.site","site":"xblog-d57a1fe1-0246-4640-82e3-722e40e5b8a7","views":true,"viewsBase":0}</script>
+
+</body>
+</html>
