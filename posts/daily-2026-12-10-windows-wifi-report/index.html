@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="network-portal">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows 11 Wi-Fi 经常掉线？用无线网络报告查断线记录 · 六佬上网指南</title>
+<meta name="description" content="Windows 11 Wi-Fi 经常掉线怎么办？用 netsh wlan show wlanreport 生成无线网络报告，查看最近三天的连接、断开和错误记录，按时间找到排查线索。">
+<meta name="keywords" content="Windows11 WiFi掉线,无线网络报告,wlanreport,WiFi断线记录">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://liulao.blog/posts/daily-2026-12-10-windows-wifi-report/">
+<meta property="og:title" content="Windows 11 Wi-Fi 经常掉线？用无线网络报告查断线记录">
+<meta property="og:description" content="Windows 11 Wi-Fi 经常掉线怎么办？用 netsh wlan show wlanreport 生成无线网络报告，查看最近三天的连接、断开和错误记录，按时间找到排查线索。">
+<meta property="og:url" content="https://liulao.blog/posts/daily-2026-12-10-windows-wifi-report/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="六佬上网指南">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://liulao.blog/assets/media/bc4c662b-d3ff-4c10-affb-6bd60a9a2da3.png"><meta property="og:image:alt" content="六佬上网指南">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Windows 11 Wi-Fi 经常掉线？用无线网络报告查断线记录">
+<meta name="twitter:description" content="Windows 11 Wi-Fi 经常掉线怎么办？用 netsh wlan show wlanreport 生成无线网络报告，查看最近三天的连接、断开和错误记录，按时间找到排查线索。">
+<meta name="twitter:image" content="https://liulao.blog/assets/media/bc4c662b-d3ff-4c10-affb-6bd60a9a2da3.png">
+<meta name="author" content="六佬"><meta property="article:published_time" content="2026-12-10T10:36:09&#43;08:00"><meta property="article:modified_time" content="2026-12-10T10:36:19&#43;08:00">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://liulao.blog/posts/daily-2026-12-10-windows-wifi-report/#article","@type":"BlogPosting","author":{"@type":"Person","name":"六佬"},"dateModified":"2026-12-10T10:36:19+08:00","datePublished":"2026-12-10T10:36:09+08:00","description":"Windows 11 Wi-Fi 经常掉线怎么办？用 netsh wlan show wlanreport 生成无线网络报告，查看最近三天的连接、断开和错误记录，按时间找到排查线索。","headline":"Windows 11 Wi-Fi 经常掉线？用无线网络报告查断线记录","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://liulao.blog/posts/daily-2026-12-10-windows-wifi-report/","@type":"WebPage"},"url":"https://liulao.blog/posts/daily-2026-12-10-windows-wifi-report/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://liulao.blog/","name":"六佬上网指南","position":1},{"@type":"ListItem","item":"https://liulao.blog/posts/daily-2026-12-10-windows-wifi-report/","name":"Windows 11 Wi-Fi 经常掉线？用无线网络报告查断线记录","position":2}]}]}</script>
+
+<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
+<link rel="stylesheet" href="https://liulao.blog/assets/theme/style.css">
+<link rel="stylesheet" href="https://liulao.blog/assets/theme/advertisements.css">
+<link rel="stylesheet" href="https://liulao.blog/assets/theme/search.css"><script defer src="https://liulao.blog/assets/theme/search.js"></script>
+<link rel="stylesheet" href="https://liulao.blog/assets/theme/network-portal-1.0.2.css">
+<link rel="stylesheet" href="https://liulao.blog/assets/theme/viewer.css">
+<link rel="stylesheet" href="https://liulao.blog/assets/theme/reader.css">
+<link rel="icon" href="https://liulao.blog/assets/media/bc4c662b-d3ff-4c10-affb-6bd60a9a2da3.png">
+<link rel="stylesheet" href="https://liulao.blog/assets/theme/artalk.css"><script defer src="https://liulao.blog/assets/theme/artalk.js"></script>
+<script defer src="https://liulao.blog/assets/theme/theme.js"></script>
+<script defer src="https://liulao.blog/assets/theme/reader.js"></script>
+<script defer src="https://liulao.blog/assets/theme/viewer.js"></script>
+<script defer src="https://liulao.blog/assets/theme/image-viewer.js"></script>
+
+<script defer src="https://liulao.blog/assets/theme/interactions.js"></script>
+
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5NFX4LKW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="msvalidate.01" content="3D562902FFD6655EA5B649095B7D8365" />
+
+<script defer src="https://liulao.blog/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-CP3ZGGL7ZQ" data-site-hosts="liulao.blog,www.liulao.blog"></script></head>
+
+<body class="reader-page portal-page article-page">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="https://liulao.blog/"><img src="https://liulao.blog/assets/media/bc4c662b-d3ff-4c10-affb-6bd60a9a2da3.png" alt="" width="38" height="38"><span>六佬上网指南</span></a>
+<nav id="site-navigation" aria-label="站点导航"><a href="https://liulao.blog/">首页</a></nav>
+<a class="search-toggle" href="https://liulao.blog/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
+<button id="theme-mode" class="theme-toggle theme-cycle" type="button" aria-label="明暗模式：跟随系统，点击切换为明亮" title="跟随系统 · 点击切换为明亮">
+<svg class="theme-icon-system" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+<svg class="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.5 8.5 0 1 0 20.2 15.5Z"/></svg>
+<svg class="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<span id="theme-mode-status" class="visually-hidden" role="status" aria-live="polite"></span>
+<button id="menu-toggle" class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="打开菜单" title="打开菜单">
+<svg class="menu-icon-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+<svg class="menu-icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+</button>
+</div>
+</header>
+
+<div class="page-viewport article-viewport"><div class="page-scroll article-scroll">
+<main id="main" tabindex="-1" class="shell portal-shell article-shell" data-has-toc="true">
+
+<nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://liulao.blog/">六佬上网指南</a></li><li><span aria-current="page">Windows 11 Wi-Fi 经常掉线？用无线网络报告查断线记录</span></li></ol></nav>
+
+
+<article data-pagefind-body>
+<header class="article-header">
+<div class="eyebrow" data-pagefind-ignore>知识与指南</div>
+<h1 data-pagefind-meta="title">Windows 11 Wi-Fi 经常掉线？用无线网络报告查断线记录</h1>
+<div class="metadata" data-pagefind-ignore><span>六佬</span><time datetime="2026-12-10T10:36:09&#43;08:00">2026-12-10</time><span><span id="page-views">—</span> 次阅读</span></div>
+<div class="chips" data-pagefind-ignore><a href="https://liulao.blog/categories/network-tutorials/">网络教程</a></div>
+</header>
+<div class="prose"><p>Windows 11 的 Wi-Fi 经常掉线，可以先用系统自带的无线网络报告，查看断线发生的时间、当时的连接和错误记录。生成报告不需要另装软件，也不会替你重置网络。它适合用来找线索，不能保证看完一份报告就确定是哪件设备坏了。</p>
+<p>先按这个顺序做：</p>
+<ul>
+<li>下次掉线时，记下时间和当时正在做的事情。</li>
+<li>在电脑上生成报告，用浏览器打开。</li>
+<li>找到对应时间的连接记录，再决定下一步检查什么。</li>
+</ul>
+<h2 id="heading">哪些情况适合先看这份报告？</h2>
+<p>如果笔记本会自动断开 Wi-Fi、重新连接，或者合上盖子再打开后连不上，它能帮助你把现象和记录对起来。报告里的 WLAN 就是无线局域网，在这篇里可以按 Wi-Fi 来理解。</p>
+<p>如果 Wi-Fi 一直保持连接，只是某个网站打不开，这份报告也许没有对应的无线断线记录。此时还要检查网站、代理或其他网络环节，不能看到“没有红色错误”就断定整条上网连接正常。</p>
+<p>微软的排障资料建议，重置网络、删除已保存的无线配置或卸载驱动之前，先记录故障时间并保存现场信息。这些改动可能改变现象，让原来的线索更难找。<a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/wireless-network-connectivity-issues-troubleshooting">微软无线网络排障说明</a></p>
+<h2 id="heading-1">第一步：以管理员身份打开命令提示符</h2>
+<p>在 Windows 搜索框输入“命令提示符”，右键搜索结果，选择“以管理员身份运行”，按系统提示确认。这里用到管理员权限，是为了让系统生成诊断报告。</p>
+<p>在打开的窗口里输入下面这一行，然后按回车：</p>
+<pre><code class="language-text">netsh wlan show wlanreport
+</code></pre>
+<p>这条命令用于汇总近期无线网络活动，不是删除 Wi-Fi 或恢复网络设置的命令。输入时注意单词之间的空格，不需要加引号。<a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-wlan">微软 netsh wlan 命令说明</a></p>
+<p>等命令执行完，找到输出中给出的报告文件位置。如果提示权限不足，先确认窗口是否以管理员身份打开；遇到其他错误，保存完整报错，不要随意改成网上看到的删除或重置命令。</p>
+<h2 id="heading-2">第二步：用浏览器打开生成的文件</h2>
+<p>把命令输出里的完整文件路径复制到文件资源管理器地址栏，按回车，按系统提示用浏览器打开。报告是 HTML 格式，也就是可以在浏览器里阅读的本地网页。</p>
+<p>微软说明，这份报告会整理最近三天的 Wi-Fi 事件，并按每次连接分组。先查看报告的生成时间和覆盖天数，确认你想找的故障发生在这个范围内。<a href="https://support.microsoft.com/zh-cn/windows/experience/connectivity-networking/analyze-the-wireless-network-report">微软无线网络报告说明</a></p>
+<p>例如，今天上午刚断过一次，就优先看上午那段记录。如果你要查的是上周的一次故障，这份新报告未必还保留相关事件；可以在下次出现问题后及时生成，并另存一份带日期的副本。</p>
+<h2 id="heading-3">第三步：围绕掉线时间看，不必读懂所有项目</h2>
+<p>报告内容较长，新手先看与自己那次故障有关的部分：</p>
+<table>
+<thead>
+<tr>
+<th>看哪里</th>
+<th>重点记下什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wi-Fi 摘要图表</td>
+<td>故障时间附近有没有断开、重连或错误标记</td>
+</tr>
+<tr>
+<td>对应的无线会话</td>
+<td>当时连接的 Wi-Fi 名称、连接持续时间</td>
+</tr>
+<tr>
+<td>断开原因和事件详情</td>
+<td>原始错误文字，以及它前后发生的事情</td>
+</tr>
+<tr>
+<td>无线网卡信息</td>
+<td>网卡型号、驱动版本，供后续求助时使用</td>
+</tr>
+</tbody>
+</table>
+<p>会话可以理解为“一次从连上到断开的过程”。红色圆圈代表报告记录了错误，点开可看详情；先对照时间，别把几天前另一处 Wi-Fi 的错误当成今天的问题。</p>
+<p>报错是线索，还需要和实际现象一起判断。例如你刚主动关闭 Wi-Fi，随后出现断开记录，就不该仅凭“断开”两个字认定路由器故障。睡眠、唤醒和走到另一个房间等情况，也值得一并记下。</p>
+<h2 id="heading-4">拿到记录后，怎样继续排查？</h2>
+<p>先做一个简单对照：同一时间、同一个 Wi-Fi 下，手机或另一台电脑是否也有问题？</p>
+<ul>
+<li>只有这台电脑掉线：先整理它的网卡、驱动信息，以及最近是否更新过系统或驱动。</li>
+<li>多台设备一起断开或上不了网：同时检查路由器、宽带和供电情况，不能只盯着电脑报告。</li>
+<li>只在某个房间或位置出现：记下位置，换到路由器附近，用相同操作再观察一次。</li>
+<li>只在睡眠唤醒后出现：保留唤醒时间和紧接着的事件，求助时明确说明这个触发条件。</li>
+</ul>
+<p>这些对照是缩小范围的方法，不是对故障原因的定论。每次只做一项有依据的调整，再重复原来的操作，记录是否改善。</p>
+<p>如果后来确实需要网络重置，先阅读<a href="https://liulao.blog/posts/daily-2026-12-06-windows-network-reset-checklist/">Windows 11 网络重置前的准备清单</a>，保留需要恢复的设置。</p>
+<h2 id="heading-5">求助时发哪些内容就够了？</h2>
+<p>可以把问题整理成几行：</p>
+<pre><code class="language-text">电脑型号和 Windows 版本：
+无线网卡型号、驱动版本：
+掉线的具体时间：
+当时在做什么，是否刚唤醒电脑：
+同一 Wi-Fi 下其他设备是否正常：
+对应事件的原始报错：
+</code></pre>
+<p>报告包含电脑、用户和网络信息。自己先保存完整副本，公开求助时优先截取相关时间段，遮住用户名、电脑名称、私人网络名称及不需要公开的地址信息。可对照本站的<a href="https://liulao.blog/posts/network-help-without-sharing-secrets/">网络故障求助清单</a>整理。</p>
+<h2 id="heading-6">常见问题</h2>
+<h3 id="wi-fi-">运行完命令，Wi-Fi 就会修好吗？</h3>
+<p>不会。这一步是生成记录，后续处理要由实际现象和报错决定。不要把“报告生成成功”当成“故障修复成功”。</p>
+<h3 id="heading-7">报告没有红色圆圈，为什么还是觉得卡？</h3>
+<p>网页等待、视频缓冲和 Wi-Fi 断开不是同一种现象。先描述清楚是失去无线连接，还是连接保持着但某个功能很慢，再选择检查方向。</p>
+<h3 id="heading-8">打不开报告文件怎么办？</h3>
+<p>先确认命令确实完成，并使用它实际输出的完整路径。如果命令已经报错，就先处理报错；如果文件存在但双击打不开，可以选择用 Edge 等浏览器打开。不要把本地文件路径当成网址搜索。</p>
+</div>
+<div class="article-likes" data-pagefind-ignore>
+<button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+<span id="page-like-label">点赞</span><span id="page-like-count">—</span>
+</button><p id="page-like-message" role="status"></p>
+</div>
+
+<nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://liulao.blog/posts/flybit-trial-monthly-or-data-pack/">← 上一篇</a><a href="https://liulao.blog/posts/daily-2026-12-08-airport-vs-mobile-data/">下一篇 →</a></nav>
+<section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
+</article>
+<div class="article-rail">
+<aside class="toc"><div>本篇目录</div><nav aria-label="文章目录"><a class="level-2" href="#heading">哪些情况适合先看这份报告？</a><a class="level-2" href="#heading-1">第一步：以管理员身份打开命令提示符</a><a class="level-2" href="#heading-2">第二步：用浏览器打开生成的文件</a><a class="level-2" href="#heading-3">第三步：围绕掉线时间看，不必读懂所有项目</a><a class="level-2" href="#heading-4">拿到记录后，怎样继续排查？</a><a class="level-2" href="#heading-5">求助时发哪些内容就够了？</a><a class="level-2" href="#heading-6">常见问题</a><a class="level-3" href="#wi-fi-">运行完命令，Wi-Fi 就会修好吗？</a><a class="level-3" href="#heading-7">报告没有红色圆圈，为什么还是觉得卡？</a><a class="level-3" href="#heading-8">打不开报告文件怎么办？</a></nav></aside>
+</div>
+
+</main>
+</div>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M12 20V8m-5 5 5-5 5 5"/></svg>
+</button>
+</div>
+
+<footer class="site-footer portal-footer">
+
+<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://t.me/oldsix985" target="_blank" rel="noopener noreferrer">Telegram联系我 <span aria-hidden="true">↗</span></a></nav>
+<div class="portal-footer-bottom"><span>© 2026@六佬</span><span>资源与教程 · 持续更新</span></div>
+</footer>
+
+
+<dialog id="search-dialog" class="reader-dialog site-search" aria-labelledby="search-title" data-reader-dialog data-pagefind-ignore>
+<header class="reader-dialog-header"><h2 id="search-title">搜索文章</h2><button class="dialog-close" type="button" data-close-dialog aria-label="关闭搜索" title="关闭搜索">×</button></header>
+<div class="reader-dialog-body">
+
+<div id="site-search-ui" data-module="https://liulao.blog/pagefind/pagefind-component-ui.js" data-stylesheet="https://liulao.blog/pagefind/pagefind-component-ui.css" hidden>
+
+<pagefind-config bundle-path="https://liulao.blog/pagefind/" base-url="https://liulao.blog/" lang="zh-cn" no-worker></pagefind-config>
+<pagefind-input placeholder="搜索文章标题或正文"></pagefind-input>
+<pagefind-summary></pagefind-summary>
+<pagefind-results></pagefind-results>
+</div>
+<p id="search-status" class="search-status" role="status">正在加载搜索…</p>
+<button id="search-retry" class="button" type="button" hidden>重新加载</button>
+
+</div>
+</dialog>
+
+<script id="blog-comments-config" type="application/json">{"comments":true,"likes":true,"locale":"zh-CN","pageKey":"/p/b582aea3-3210-4b8e-a1a7-3aecef3a69ab/","pageTitle":"Windows 11 Wi-Fi 经常掉线？用无线网络报告查断线记录","server":"https://upfqpobmiewm.sealosgzg.site","site":"xblog-d57a1fe1-0246-4640-82e3-722e40e5b8a7","views":true,"viewsBase":0}</script>
+
+</body>
+</html>
